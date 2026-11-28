@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseChat — Multi-User WebSocket Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login / Registration Overlay -->
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">PC</div>
+        <div>
+          <h1>PulseChat</h1>
+          <p class="auth-subtitle">Multi-User Java WebSocket Chat</p>
+        </div>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <div class="mode-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="mode-tab active" data-mode="auto">Join / Sign In</button>
+          <button type="button" class="mode-tab" data-mode="register">New Account</button>
+        </div>
+
+        <label for="username-input" class="field-label">Username</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="e.g. alice, bob, charlie"
+          autocomplete="off"
+          maxlength="24"
+          required
+        />
+        <p class="field-hint">2–24 characters (letters, numbers, _, -, .). Must be unique online.</p>
+
+        <div id="auth-error" class="error-banner hidden" role="alert"></div>
+
+        <button id="login-btn" type="submit" class="primary-btn">Enter Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main WhatsApp-Style Chat Application -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <header class="sidebar-header">
+        <div class="user-profile">
+          <div id="my-avatar" class="avatar avatar-self">?</div>
+          <div class="user-meta">
+            <span id="my-username" class="my-name">Guest</span>
+            <span id="connection-status" class="conn-state">Connected</span>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="ghost-btn" title="Switch user">Sign out</button>
+      </header>
+
+      <div class="sidebar-search">
+        <input id="sidebar-search-input" type="search" placeholder="Search users or groups..." autocomplete="off" />
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Public Room -->
+        <section class="sidebar-section">
+          <div class="section-title">Channels</div>
+          <button type="button" id="public-room-btn" class="chat-item active">
+            <div class="avatar avatar-channel">#</div>
+            <div class="chat-item-body">
+              <div class="chat-item-top">
+                <span class="chat-item-name">Public Room</span>
+                <span id="unread-public" class="unread-count hidden">0</span>
+              </div>
+              <span class="chat-item-sub">Everyone online</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Groups -->
+        <section class="sidebar-section">
+          <div class="section-header-row">
+            <span class="section-title">Groups</span>
+            <button id="toggle-create-group-btn" type="button" class="mini-action-btn">+ New</button>
+          </div>
+
+          <form id="create-group-form" class="create-group-form hidden">
+            <input id="new-group-input" type="text" placeholder="Group name (e.g. devs)" maxlength="32" autocomplete="off" />
+            <button type="submit" class="mini-submit-btn">Create</button>
+          </form>
+
+          <div id="groups-list" class="item-list"></div>
+        </section>
+
+        <!-- Online & Registered Users -->
+        <section class="sidebar-section">
+          <div class="section-header-row">
+            <span class="section-title">Direct Messages</span>
+            <span id="online-count-label" class="section-counter">0 online</span>
+          </div>
+          <div id="users-list" class="item-list"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Open conversations">&#9776;</button>
+          <div id="active-avatar" class="avatar avatar-channel">#</div>
+          <div class="chat-header-meta">
+            <h2 id="active-title">Public Room</h2>
+            <p id="active-subtitle" class="active-subtitle">Shared room for all users</p>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <span id="typing-indicator" class="typing-indicator"></span>
+          <button id="leave-group-btn" type="button" class="danger-outline-btn hidden">Leave Group</button>
+        </div>
+      </header>
+
+      <!-- Global Toast / Error Notification -->
+      <div id="toast-banner" class="toast-banner hidden" role="alert"></div>
+
+      <!-- Messages Viewport -->
+      <div id="messages-container" class="messages-container">
+        <div id="empty-state" class="empty-state hidden">
+          No messages yet. Say hello to start the conversation.
+        </div>
+      </div>
+
+      <!-- Message Input Composer -->
+      <footer class="composer-bar">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Type a message or /msg <user> <text>..."
+          autocomplete="off"
+          maxlength="2000"
+        />
+        <button id="send-btn" type="button" class="send-btn">Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

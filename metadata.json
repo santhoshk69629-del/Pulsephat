@@ -1,0 +1,6 @@
+{
+  "name": "PulseChat Multi-User Chat",
+  "description": "Multi-user WebSocket chat application with a complete Java 17 Maven backend, vanilla HTML/CSS/JS frontend, and live interactive WebSocket preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
